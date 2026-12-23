@@ -1,0 +1,905 @@
+{
+"pairs": [
+{
+"id": "square",
+"name": "The village square",
+"where": "Hearthglen"
+},
+{
+"id": "light",
+"name": "The Old Lighthouse",
+"where": "Silvermere"
+},
+{
+"id": "lair",
+"name": "The dragon's lair",
+"where": "Dragon Peak"
+},
+{
+"id": "oak",
+"name": "The Elder Oak",
+"where": "The Wildwood"
+},
+{
+"id": "ice",
+"name": "The Ice Spire",
+"where": "The Frostlands"
+},
+{
+"id": "colossus",
+"name": "The Broken Colossus",
+"where": "The Ruins"
+},
+{
+"id": "sun",
+"name": "The Sun Obelisk",
+"where": "The Desert"
+},
+{
+"id": "night",
+"name": "The square at night",
+"where": "Hearthglen"
+}
+],
+"pics": [
+{
+"id": "gorge",
+"name": "The Great Gorge",
+"cap": "A wooden bridge, two waterfalls and a very small knight.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"world"
+],
+"hero": 1,
+"w": 1920,
+"h": 1080,
+"s": [
+"thumbs-1",
+1140,
+458,
+480,
+270,
+1920,
+1683
+]
+},
+{
+"id": "grukk",
+"name": "King Grukk",
+"cap": "The goblin king at home.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"monsters"
+],
+"w": 1009,
+"h": 1400,
+"s": [
+"thumbs-1",
+0,
+0,
+330,
+458,
+1920,
+1683
+]
+},
+{
+"id": "lighthouse",
+"name": "The Old Lighthouse",
+"cap": "Silvermere, on a clear morning.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"world"
+],
+"w": 1315,
+"h": 740,
+"s": [
+"thumbs-1",
+0,
+880,
+480,
+270,
+1920,
+1683
+]
+},
+{
+"id": "camp",
+"name": "Goblin camp at night",
+"cap": "One fire, one watchtower, one bad idea.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"light",
+"monsters"
+],
+"w": 1400,
+"h": 788,
+"s": [
+"thumbs-1",
+480,
+880,
+480,
+270,
+1920,
+1683
+]
+},
+{
+"id": "knight",
+"name": "The knight",
+"cap": "Up close, in the cornflowers.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"people"
+],
+"w": 1009,
+"h": 1400,
+"s": [
+"thumbs-1",
+330,
+0,
+330,
+458,
+1920,
+1683
+]
+},
+{
+"id": "aldric",
+"name": "Old Aldric",
+"cap": "He kept count for forty years. Then he lost the paper.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"people"
+],
+"w": 384,
+"h": 384,
+"s": [
+"small",
+0,
+422,
+384,
+384,
+1500,
+1146
+]
+},
+{
+"id": "snowgate",
+"name": "The gate to the Frostlands",
+"cap": "The road goes on under the snow.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"world"
+],
+"w": 1400,
+"h": 788,
+"s": [
+"thumbs-1",
+960,
+880,
+480,
+270,
+1920,
+1683
+]
+},
+{
+"id": "pxlava",
+"name": "The Ashlands by night",
+"cap": "The pixel version, with lava as the only lamp.",
+"kind": "Browser game",
+"cats": [
+"browser",
+"light"
+],
+"w": 1080,
+"h": 1382,
+"s": [
+"thumbs-1",
+1320,
+0,
+330,
+422,
+1920,
+1683
+]
+},
+{
+"id": "brenna",
+"name": "Brenna the Merchant",
+"cap": "She buys everything you can carry.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"people"
+],
+"w": 340,
+"h": 340,
+"s": [
+"small",
+0,
+806,
+340,
+340,
+1500,
+1146
+]
+},
+{
+"id": "heroes",
+"name": "The six heroes",
+"cap": "Road Ranger, Lamp Wizard, Knight, Forge Guard, Bellkeeper and Night Scout, on the square at Hearthglen.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"people"
+],
+"hero": 1,
+"w": 1920,
+"h": 1080,
+"s": [
+"thumbs-1",
+1440,
+880,
+480,
+270,
+1920,
+1683
+]
+},
+{
+"id": "shop",
+"name": "Brenna's shop",
+"cap": "Every room is built and lit piece by piece.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"inside"
+],
+"w": 1400,
+"h": 900,
+"s": [
+"thumbs-1",
+660,
+458,
+480,
+309,
+1920,
+1683
+]
+},
+{
+"id": "spider",
+"name": "Giant spider",
+"cap": "The web is hers too.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"monsters"
+],
+"w": 1036,
+"h": 1400,
+"s": [
+"thumbs-1",
+660,
+0,
+330,
+446,
+1920,
+1683
+]
+},
+{
+"id": "gate",
+"name": "At the gate of Crownhaven",
+"cap": "The guard has left a light on. Mind the bats.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"city",
+"light"
+],
+"w": 1400,
+"h": 766,
+"s": [
+"thumbs-1",
+0,
+1420,
+480,
+263,
+1920,
+1683
+]
+},
+{
+"id": "talk",
+"name": "A talk on the square",
+"cap": "Everybody in the village has something to say.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"interface",
+"people"
+],
+"w": 1400,
+"h": 788,
+"s": [
+"thumbs-1",
+0,
+1150,
+480,
+270,
+1920,
+1683
+]
+},
+{
+"id": "sentry",
+"name": "The Frozen Sentry",
+"cap": "Still on duty.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"world"
+],
+"w": 1080,
+"h": 1306,
+"s": [
+"thumbs-1",
+330,
+458,
+330,
+399,
+1920,
+1683
+]
+},
+{
+"id": "dragonface",
+"name": "Emberscale",
+"cap": "Warden of the Flame. Sat still for once.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"monsters"
+],
+"w": 360,
+"h": 360,
+"s": [
+"small",
+384,
+422,
+360,
+360,
+1500,
+1146
+]
+},
+{
+"id": "unity1",
+"name": "Running in Unity",
+"cap": "Birches, a bird house and 122 frames a second.",
+"kind": "Unity screenshot",
+"cats": [
+"unity"
+],
+"w": 750,
+"h": 422,
+"s": [
+"small",
+0,
+0,
+750,
+422,
+1500,
+1146
+]
+},
+{
+"id": "seabridge",
+"name": "Down to the sea",
+"cap": "A bridge, an old hull and a field of flowers.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"world"
+],
+"w": 1400,
+"h": 788,
+"s": [
+"thumbs-1",
+480,
+1150,
+480,
+270,
+1920,
+1683
+]
+},
+{
+"id": "fire",
+"name": "Emberscale breathes fire",
+"cap": "The fight at the end of the black road.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"monsters",
+"light"
+],
+"hero": 1,
+"w": 1920,
+"h": 1080,
+"s": [
+"thumbs-1",
+960,
+1150,
+480,
+270,
+1920,
+1683
+]
+},
+{
+"id": "grukkface",
+"name": "His Majesty",
+"cap": "King Grukk again. He insisted.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"monsters"
+],
+"w": 360,
+"h": 360,
+"s": [
+"small",
+744,
+422,
+360,
+360,
+1500,
+1146
+]
+},
+{
+"id": "ice",
+"name": "The Ice Spire",
+"cap": "It hums at night.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"world"
+],
+"w": 1400,
+"h": 787,
+"s": [
+"thumbs-1",
+1440,
+1150,
+480,
+270,
+1920,
+1683
+]
+},
+{
+"id": "hut",
+"name": "Granny Bog's hut",
+"cap": "Something green is boiling.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"world"
+],
+"w": 1064,
+"h": 1400,
+"s": [
+"thumbs-1",
+990,
+0,
+330,
+434,
+1920,
+1683
+]
+},
+{
+"id": "pxrain",
+"name": "Rain over the village",
+"cap": "The pixel version, wet.",
+"kind": "Browser game",
+"cats": [
+"browser",
+"light"
+],
+"w": 1080,
+"h": 1382,
+"s": [
+"thumbs-1",
+0,
+458,
+330,
+422,
+1920,
+1683
+]
+},
+{
+"id": "slam",
+"name": "Step back",
+"cap": "King Grukk hits the ground. The cracks show where.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"monsters"
+],
+"w": 1400,
+"h": 788,
+"s": [
+"thumbs-2",
+1440,
+481,
+480,
+270,
+1920,
+1366
+]
+},
+{
+"id": "knightface",
+"name": "The knight, painted",
+"cap": "He kept the helmet on.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"people"
+],
+"w": 360,
+"h": 360,
+"s": [
+"small",
+1104,
+422,
+360,
+360,
+1500,
+1146
+]
+},
+{
+"id": "people",
+"name": "Hearthglen",
+"cap": "Brenna, Wick and the others come out to look.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"people"
+],
+"w": 1064,
+"h": 1400,
+"s": [
+"thumbs-2",
+810,
+0,
+330,
+434,
+1920,
+1366
+]
+},
+{
+"id": "day",
+"name": "Crownhaven by day",
+"cap": "The capital, seen from the meadow.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"city"
+],
+"w": 1400,
+"h": 788,
+"s": [
+"thumbs-2",
+0,
+826,
+480,
+270,
+1920,
+1366
+]
+},
+{
+"id": "manor",
+"name": "The great manor",
+"cap": "The fifth and last house a knight can build.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"inside"
+],
+"w": 1400,
+"h": 788,
+"s": [
+"thumbs-2",
+480,
+826,
+480,
+270,
+1920,
+1366
+]
+},
+{
+"id": "aqueduct",
+"name": "Under the aqueduct",
+"cap": "Crownhaven after dark, from the outer wall.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"city",
+"light"
+],
+"hero": 1,
+"w": 1620,
+"h": 972,
+"s": [
+"thumbs-2",
+960,
+481,
+480,
+288,
+1920,
+1366
+]
+},
+{
+"id": "troll",
+"name": "Frost troll",
+"cap": "It brought its own ice.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"monsters"
+],
+"w": 1080,
+"h": 1344,
+"s": [
+"thumbs-2",
+1140,
+0,
+330,
+411,
+1920,
+1366
+]
+},
+{
+"id": "title",
+"name": "The title screen",
+"cap": "Moon, lantern, one more shift.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"interface",
+"light"
+],
+"w": 1400,
+"h": 788,
+"s": [
+"thumbs-2",
+960,
+826,
+480,
+270,
+1920,
+1366
+]
+},
+{
+"id": "lavaroad",
+"name": "The road through the Ashlands",
+"cap": "It is warm underfoot.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"world"
+],
+"w": 1400,
+"h": 788,
+"s": [
+"thumbs-2",
+1440,
+826,
+480,
+270,
+1920,
+1366
+]
+},
+{
+"id": "pxoutpost",
+"name": "An outpost at night",
+"cap": "The pixel version. The keeper never sleeps.",
+"kind": "Browser game",
+"cats": [
+"browser",
+"light"
+],
+"w": 1080,
+"h": 998,
+"s": [
+"thumbs-2",
+330,
+0,
+480,
+444,
+1920,
+1366
+]
+},
+{
+"id": "unity2",
+"name": "Golden grass in Unity",
+"cap": "The first long walk out of the village.",
+"kind": "Unity screenshot",
+"cats": [
+"unity"
+],
+"w": 750,
+"h": 422,
+"s": [
+"small",
+750,
+0,
+750,
+422,
+1500,
+1146
+]
+},
+{
+"id": "golden",
+"name": "Golden hour by the lake",
+"cap": "The sun is low and nobody is in a hurry.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"light",
+"world"
+],
+"w": 1280,
+"h": 720,
+"s": [
+"thumbs-2",
+0,
+1096,
+480,
+270,
+1920,
+1366
+]
+},
+{
+"id": "horse",
+"name": "Horse, wagon, sheep",
+"cap": "The horse carries more than you do.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"people"
+],
+"w": 960,
+"h": 1400,
+"s": [
+"thumbs-2",
+0,
+0,
+330,
+481,
+1920,
+1366
+]
+},
+{
+"id": "wisp",
+"name": "Wisp",
+"cap": "Do not follow it into the swamp.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"monsters",
+"light"
+],
+"w": 1080,
+"h": 1267,
+"s": [
+"thumbs-2",
+1470,
+0,
+330,
+387,
+1920,
+1366
+]
+},
+{
+"id": "night",
+"name": "The beacon is lit",
+"cap": "Crownhaven from the meadow, long after midnight.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"city",
+"light"
+],
+"w": 1400,
+"h": 788,
+"s": [
+"thumbs-2",
+480,
+1096,
+480,
+270,
+1920,
+1366
+]
+},
+{
+"id": "ysolde",
+"name": "A night in the north",
+"cap": "Ysolde's house, with frost on the floor.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"inside",
+"light"
+],
+"w": 1400,
+"h": 993,
+"s": [
+"thumbs-2",
+480,
+481,
+480,
+340,
+1920,
+1366
+]
+},
+{
+"id": "bag",
+"name": "The bag",
+"cap": "Every icon is a small 3D model.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"interface"
+],
+"w": 1382,
+"h": 994,
+"s": [
+"thumbs-2",
+0,
+481,
+480,
+345,
+1920,
+1366
+]
+},
+{
+"id": "village",
+"name": "Hearthglen in the afternoon",
+"cap": "The village where every shift begins.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"world"
+],
+"hero": 1,
+"w": 1920,
+"h": 1080,
+"s": [
+"thumbs-2",
+960,
+1096,
+480,
+270,
+1920,
+1366
+]
+},
+{
+"id": "path",
+"name": "Home before dark",
+"cap": "Evening on the forest path.",
+"kind": "3D preview, made outside Unity",
+"cats": [
+"light",
+"world"
+],
+"w": 1400,
+"h": 788,
+"s": [
+"thumbs-2",
+1440,
+1096,
+480,
+270,
+1920,
+1366
+]
+}
+]
+}

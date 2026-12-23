@@ -1,0 +1,136 @@
+/* Knight Shift. One world, dark only: night-blue heraldry lit by lantern gold; parchment to read, stone to press.
+   Layout: full-width bands, a 1120 px column inside, corners cut (never round). Tokens are shared with map/map.css (see DESIGN.md). */
+:root { color-scheme: dark;
+  --night: #0b1322; --night-2: #121c33; --stone: #1b2742; --stone-line: #34446b; --heraldry: #24449a;
+  --lantern: #f3b33d; --lantern-hot: #ffe09a; --ember: #e0762b;
+  --parchment: #ecdfc0; --parchment-2: #dccba3; --ink: #241c12;
+  --text: #ece6d6; --muted: #a4abc0;
+  --font-display: "Alegreya", "Iowan Old Style", Georgia, serif;
+  --font-body: "Alegreya Sans", "Trebuchet MS", system-ui, sans-serif;
+  --font-label: "Alegreya Sans SC", "Alegreya Sans", sans-serif;
+  --cut: 10px;
+  --gutter: clamp(16px, 4vw, 40px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--text); font: 400 18px/1.5 var(--font-body); overflow-x: hidden; }
+img, video, canvas { max-width: 100%; display: block; }
+img { height: auto; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(30px, 5vw, 44px); }
+h3 { font-size: 24px; font-weight: 800; }
+p { margin: 0; }
+a { color: var(--lantern); text-underline-offset: 3px; }
+a:hover { color: var(--lantern-hot); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--lantern-hot); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.muted { color: var(--muted); font-size: 16px; }
+.label { font: 700 14px/1.2 var(--font-label); letter-spacing: .08em; color: var(--lantern); text-transform: lowercase; }
+.cut { clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+.band { padding: clamp(48px, 8vw, 96px) 0; position: relative; }
+.band-2 { background: var(--night-2); }
+.band-2::before, .band-2::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--stone-line) 20%, var(--stone-line) 80%, transparent); }
+.band-2::before { top: 0; }
+.band-2::after { bottom: 0; }
+.head { display: grid; gap: 12px; margin-bottom: 32px; max-width: 46rem; }
+.head h2::after { content: ""; display: block; width: 56px; height: 3px; background: var(--lantern); margin-top: 14px; }
+.lead { font-size: 21px; line-height: 1.45; color: var(--text); }
+.head-row { max-width: none; grid-template-columns: 1fr auto; align-items: end; }
+.head-row > div { display: grid; gap: 12px; max-width: 46rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 10px 18px; border: 0; cursor: pointer;
+  font: 700 17px/1.1 var(--font-body); text-decoration: none; --cut: 6px; transition: background-color .16s ease-out, color .16s ease-out;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+.btn-gold { background: var(--lantern); color: var(--ink); }
+.btn-gold:hover { background: var(--lantern-hot); color: var(--ink); }
+.btn-stone { background: var(--stone); color: var(--text); box-shadow: inset 0 0 0 1px var(--stone-line); }
+.btn-stone:hover { background: #243357; color: #fff; }
+.btn:focus-visible { outline-offset: -3px; outline-color: #fff; }
+.btn[disabled] { opacity: .5; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.chip { min-height: 40px; padding: 8px 14px; border: 0; cursor: pointer; background: var(--stone); color: var(--text); box-shadow: inset 0 0 0 1px var(--stone-line); font: 500 16px/1.1 var(--font-body); --cut: 6px;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+.chip:hover { background: #243357; }
+.chip[aria-pressed="true"] { background: var(--heraldry); color: #fff; box-shadow: inset 0 -3px 0 var(--lantern); }
+.nav { position: fixed; z-index: 30; top: 0; left: 0; right: 0; height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 12px;
+  background: linear-gradient(rgba(11,19,34,.82), rgba(11,19,34,0)); transition: background-color .3s; }
+.nav.solid { background: rgba(11,19,34,.94); box-shadow: 0 1px 0 var(--stone-line); }
+.nav-crest { flex: none; display: block; }
+.nav-links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 24px; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { flex: none; padding: 10px 10px; color: var(--text); text-decoration: none; font: 500 16px/1 var(--font-body); white-space: nowrap; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+.nav-links a:hover { color: var(--lantern-hot); }
+.parchment-frame { background: var(--parchment-2); padding: 1px; filter: none; }
+.parchment { background: var(--parchment); color: var(--ink); padding: clamp(20px, 4vw, 40px); display: grid; gap: 14px;
+  background-image: radial-gradient(120% 80% at 20% 0, rgba(255,255,255,.35), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgba(150,110,50,.18), transparent 60%); }
+.parchment .label { color: #7a5a1e; }
+.parchment h2::after { content: ""; display: block; width: 56px; height: 3px; background: #b07d1e; margin-top: 14px; }
+.parchment p { font-size: 20px; max-width: 38em; }
+.scroller { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 18px; scroll-padding-left: var(--gutter); scrollbar-color: var(--stone-line) transparent; }
+.scroll-buttons { display: flex; gap: 8px; }
+@media (max-width: 640px) {
+  .scroll-buttons { display: none; }
+  .head-row { grid-template-columns: 1fr; }
+}
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(6,10,20,.96); color: var(--text); }
+.viewer::backdrop { background: rgba(6,10,20,.9); }
+.viewer[open] { display: grid; grid-template-columns: auto 1fr auto; align-items: center; }
+.viewer-fig { margin: 0; height: 100dvh; min-width: 0; display: grid; grid-template-rows: 1fr auto; padding: 56px 4px 12px; gap: 10px; }
+.viewer-fig img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.viewer-fig figcaption { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: center; text-align: center; padding: 0 8px; font-size: 17px; }
+.viewer-close { position: absolute; top: 8px; right: 8px; z-index: 2; }
+.viewer-prev, .viewer-next { margin: 0 6px; }
+@media (max-width: 640px) {
+  .viewer[open] { grid-template-columns: 1fr; }
+  .viewer-prev, .viewer-next { position: absolute; bottom: 64px; z-index: 2; }
+  .viewer-prev { left: 6px; }
+  .viewer-next { right: 6px; }
+  .viewer-fig { padding-bottom: 120px; }
+}
+.footer { padding: 40px 0 88px; border-top: 1px solid var(--stone-line); }
+.footer-in { display: grid; gap: 16px; align-items: center; }
+.footer-name { font: 900 26px/1 var(--font-display); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 860px) {
+  .footer-in { grid-template-columns: auto 1fr auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+main > section { scroll-margin-top: 60px; }
+.seal { display: inline-block; width: 28px; height: 28px; background: url(assets/crest.webp) center / contain no-repeat; }
+
+/* ---- the bar on a phone: the strip scrolls sideways, the section on screen is lit, a gold thread shows how far down the page you are */
+.nav-links a[aria-current] { color: var(--lantern-hot); box-shadow: inset 0 -2px 0 var(--lantern); }
+.nav-links a { min-height: 44px; display: inline-flex; align-items: center; }
+.nav-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--lantern); transform-origin: 0 50%; transform: scaleX(var(--read, 0)); opacity: .9; }
+/* ---- hand-over: core.js puts one between every two sections. Dusk falls on the seam, a gold thread and the seal mark the border.
+   A section that draws its own hand-over into the next says data-handover="none". */
+.handover { position: relative; z-index: 5; height: 0; pointer-events: none; }
+.handover::before { content: ""; position: absolute; left: 0; right: 0; top: -70px; height: 140px; background: linear-gradient(transparent, var(--night) 46%, var(--night) 54%, transparent); }
+.handover::after { content: ""; position: absolute; left: 50%; top: -22px; width: 44px; height: 44px; margin-left: -22px; background: url(assets/crest.webp) center / contain no-repeat; filter: drop-shadow(0 2px 6px rgba(0,0,0,.7)); }
+.handover i { position: absolute; left: 8%; right: 8%; top: -1px; height: 2px; background: linear-gradient(90deg, transparent, var(--lantern) 18%, var(--lantern) calc(50% - 34px), transparent calc(50% - 34px), transparent calc(50% + 34px), var(--lantern) calc(50% + 34px), var(--lantern) 82%, transparent); }
+
+/* ---- footer: the lantern city at night, far away */
+.footer { position: relative; border-top: 0; padding: clamp(180px, 34vw, 420px) 0 96px; background: var(--night) url(assets/footer.jpg) 50% 0 / max(100%, 900px) auto no-repeat; }
+.footer::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--night), rgba(11,19,34,.15) 22%, rgba(11,19,34,.2) 45%, var(--night) 78%); pointer-events: none; }
+.footer-in { position: relative; }
+
+/* ---- "Your choices" (sections/decide) sits in the bar when it shows: the strip makes room */
+body:has(#decide .pill:not([hidden])) .nav { padding-right: 214px; }
+@media (max-width: 700px) { body:has(#decide .pill:not([hidden])) .nav { padding-right: 104px; } }
+/* ---- a section out of sight stands still (core.js sets .away) */
+main > section.away, main > section.away *, main > section.away *::before, main > section.away *::after { animation-play-state: paused !important; }
+/* ---- on paper or exported: no bar, no walks to scroll through, nothing fixed; the pictures and words stay */
+@media print {
+  html { scroll-behavior: auto; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .nav, .handover, .viewer, #decide .pill, canvas, video, .scroll-buttons { display: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  #opening .journey, #city .cv-far { height: auto !important; }
+  #opening .stage, #city .cv-stage { position: relative !important; }
+  .footer { padding-top: 40px; background-image: none; }
+  .footer-links { display: none; }
+  img { break-inside: avoid; }
+}

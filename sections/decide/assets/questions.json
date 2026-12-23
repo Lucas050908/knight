@@ -1,0 +1,312 @@
+[
+ {
+  "id": "next",
+  "title": "What should the agents build next?",
+  "text": "Pick up to three. The ones you pick go to the front of the queue.",
+  "multi": true,
+  "max": 3,
+  "options": [
+   {
+    "id": "raid",
+    "label": "Raid Night",
+    "text": "Every few nights the village is attacked and you hold the square.",
+    "picture": "sections/decide/assets/raid.webp",
+    "tone": "#383b47 #675c73 #686d66"
+   },
+   {
+    "id": "dragon",
+    "label": "Dragon riding",
+    "text": "Tame a drake and see the world from above.",
+    "picture": "sections/decide/assets/dragon.webp",
+    "tone": "#a68b9d #734844 #55373c"
+   },
+   {
+    "id": "castle",
+    "label": "Your own castle",
+    "text": "From a plot of land to walls, towers and a banner.",
+    "picture": "sections/decide/assets/castle.webp",
+    "tone": "#a08894 #af8c7b #a37b58"
+   },
+   {
+    "id": "sea",
+    "label": "Sea and ships",
+    "text": "Sail the Crown Waters. Something lives down there.",
+    "picture": "sections/decide/assets/sea.webp",
+    "tone": "#a89ea4 #af8e65 #b69963"
+   },
+   {
+    "id": "arena",
+    "label": "Arena",
+    "text": "Fight waves of monsters for a prize and a place on the board.",
+    "picture": "sections/decide/assets/arena.webp",
+    "tone": "#815a58 #7a5e5a #5e4a3d"
+   },
+   {
+    "id": "pets",
+    "label": "Pets",
+    "text": "An animal that follows you and helps a little.",
+    "picture": "sections/decide/assets/pets.webp",
+    "tone": "#727a65 #6f7956 #8a7d6e"
+   },
+   {
+    "id": "seasons",
+    "label": "Seasons and festivals",
+    "text": "Autumn leaves, snow in the village, a market day.",
+    "picture": "sections/decide/assets/seasons.webp",
+    "tone": "#a5836d #826443 #686039"
+   },
+   {
+    "id": "caves",
+    "label": "Treasure maps and caves",
+    "text": "A torn map, an X, and a hole in the ground.",
+    "picture": "sections/decide/assets/caves.webp",
+    "tone": "#2c1b1d #573323 #4d3432"
+   }
+  ]
+ },
+ {
+  "id": "hero",
+  "title": "Who do you want to play first?",
+  "text": "Six heroes are modelled. One of them gets the first full set of moves.",
+  "multi": false,
+  "options": [
+   {
+    "id": "ranger",
+    "label": "The Road Ranger",
+    "text": "Longbow and green hood.",
+    "picture": "sections/decide/assets/ranger.webp",
+    "tone": "#875b35 #805c33 #735a3c"
+   },
+   {
+    "id": "wizard",
+    "label": "The Lamp Wizard",
+    "text": "A staff with a lantern on top.",
+    "picture": "sections/decide/assets/wizard.webp",
+    "tone": "#846647 #8f6647 #7c6956"
+   },
+   {
+    "id": "knight",
+    "label": "The Knight",
+    "text": "Sword, shield and a red plume.",
+    "picture": "sections/decide/assets/knight.webp",
+    "tone": "#af9777 #8e7853 #85725b"
+   },
+   {
+    "id": "forge",
+    "label": "The Forge Guard",
+    "text": "A hammer and a smith's apron.",
+    "picture": "sections/decide/assets/forge.webp",
+    "tone": "#c2a991 #9d6b34 #8e5b34"
+   },
+   {
+    "id": "bell",
+    "label": "The Bellkeeper",
+    "text": "A golden bell and a moon shield.",
+    "picture": "sections/decide/assets/bell.webp",
+    "tone": "#c6b09d #b5824a #9d724a"
+   },
+   {
+    "id": "scout",
+    "label": "The Night Scout",
+    "text": "Two knives and a red scarf.",
+    "picture": "sections/decide/assets/scout.webp",
+    "tone": "#b79a7e #9b7044 #977950"
+   }
+  ]
+ },
+ {
+  "id": "city",
+  "title": "Crownhaven: day or night?",
+  "text": "The capital can be shown first in sunlight or with every window lit.",
+  "multi": false,
+  "options": [
+   {
+    "id": "day",
+    "label": "By day",
+    "text": "White walls in the sun.",
+    "picture": "sections/decide/assets/day.webp",
+    "tone": "#b2b7c0 #baaeab #948259"
+   },
+   {
+    "id": "night",
+    "label": "By night",
+    "text": "A mountain of lit windows.",
+    "picture": "sections/decide/assets/night.webp",
+    "tone": "#66748f #525b74 #29303c"
+   },
+   {
+    "id": "both",
+    "label": "Both, and more lanterns",
+    "text": "Day and night, with far more lamps in the streets.",
+    "picture": "sections/decide/assets/city.webp",
+    "tone": "#8693a8 #83838f #565148"
+   }
+  ]
+ },
+ {
+  "id": "mountains",
+  "title": "What should you see from the village first?",
+  "text": "One great thing on the horizon when you step out of your door.",
+  "multi": false,
+  "options": [
+   {
+    "id": "ice",
+    "label": "The ice wall",
+    "text": "A white wall across the whole north.",
+    "picture": "sections/decide/assets/ice.webp",
+    "tone": "#b3bfcb #c6cdd2 #85a17a"
+   },
+   {
+    "id": "volcano",
+    "label": "The volcano",
+    "text": "Mount Cinder, smoke by day and fire by night.",
+    "picture": "sections/decide/assets/volcano.webp",
+    "tone": "#3d5cb5 #323354 #0b362d"
+   },
+   {
+    "id": "city",
+    "label": "The lantern city",
+    "text": "Crownhaven on its rock.",
+    "picture": "sections/decide/assets/night.webp",
+    "tone": "#66748f #525b74 #29303c"
+   },
+   {
+    "id": "gorge",
+    "label": "The gorge",
+    "text": "Two walls of rock and a bridge between them.",
+    "picture": "sections/decide/assets/gorge.webp",
+    "tone": "#626477 #7f7a83 #716a7b"
+   }
+  ]
+ },
+ {
+  "id": "light",
+  "title": "Which light do you like best?",
+  "text": "The game has a whole day and night. This decides which one the pictures and videos use most.",
+  "multi": false,
+  "options": [
+   {
+    "id": "mist",
+    "label": "Morning mist",
+    "text": "Soft and hazy.",
+    "picture": "sections/decide/assets/mist.webp",
+    "tone": "#aca89c #7f7c61 #717041"
+   },
+   {
+    "id": "golden",
+    "label": "Golden hour",
+    "text": "Low sun, long shadows.",
+    "picture": "sections/decide/assets/golden.webp",
+    "tone": "#9b8576 #574e30 #6c5f47"
+   },
+   {
+    "id": "night",
+    "label": "Blue night",
+    "text": "Moon, stars and lamps.",
+    "picture": "sections/decide/assets/blue.webp",
+    "tone": "#273a66 #0a1925 #695061"
+   },
+   {
+    "id": "storm",
+    "label": "Storm",
+    "text": "Rain and grey skies.",
+    "picture": "sections/decide/assets/storm.webp",
+    "tone": "#323e5b #383f58 #424a5c"
+   }
+  ]
+ },
+ {
+  "id": "camera",
+  "title": "How should the game be seen?",
+  "text": "Where the camera sits changes how big the world feels.",
+  "multi": false,
+  "options": [
+   {
+    "id": "close",
+    "label": "Close behind the knight",
+    "text": "Free to look up at the mountains.",
+    "picture": "sections/decide/assets/close.webp",
+    "tone": "#89a2bd #8fa2ac #b7bbbe"
+   },
+   {
+    "id": "above",
+    "label": "From above, as now",
+    "text": "The whole square round you, as if from a tower.",
+    "picture": "sections/decide/assets/above.webp",
+    "tone": "#87885a #a59889 #a2987f"
+   },
+   {
+    "id": "both",
+    "label": "Both",
+    "text": "Switch with a key whenever you like.",
+    "picture": "sections/decide/assets/both.webp",
+    "tone": "#8e9482 #989e9e #b3b2a8"
+   }
+  ]
+ },
+ {
+  "id": "look",
+  "title": "How should the grass be?",
+  "text": "It covers most of the screen, so it matters.",
+  "multi": false,
+  "options": [
+   {
+    "id": "green",
+    "label": "Greener and softer",
+    "text": "A lawn you want to lie down in.",
+    "picture": "sections/decide/assets/green.webp",
+    "tone": "#6d8070 #61674b #6a9059"
+   },
+   {
+    "id": "gold",
+    "label": "Golden and wild",
+    "text": "Tall, dry and full of flowers.",
+    "picture": "sections/decide/assets/gold.webp",
+    "tone": "#b39172 #928651 #727645"
+   },
+   {
+    "id": "mixed",
+    "label": "Mixed, as now",
+    "text": "Different in every region.",
+    "picture": "sections/decide/assets/mixed.webp",
+    "tone": "#7b8965 #7b8f53 #85a04f"
+   }
+  ]
+ },
+ {
+  "id": "video",
+  "title": "What should the next video show?",
+  "text": "One Short, about 40 seconds.",
+  "multi": false,
+  "options": [
+   {
+    "id": "world",
+    "label": "The big world",
+    "text": "A flight over the new lands.",
+    "picture": "sections/decide/assets/world.webp",
+    "tone": "#b7abaf #b1a19c #8c927a"
+   },
+   {
+    "id": "heroes",
+    "label": "The six heroes",
+    "text": "One by one, with their moves.",
+    "picture": "sections/decide/assets/heroes.webp",
+    "tone": "#bbb2ae #947350 #846b5d"
+   },
+   {
+    "id": "city",
+    "label": "Building the city",
+    "text": "Crownhaven from the first wall to the last lamp.",
+    "picture": "sections/decide/assets/building.webp",
+    "tone": "#a8aea5 #beaf85 #af9563"
+   },
+   {
+    "id": "agents",
+    "label": "20 agents at work",
+    "text": "What they made in one night, and what went wrong.",
+    "picture": "sections/decide/assets/agents.webp",
+    "tone": "#635e61 #624e53 #746a5d"
+   }
+  ]
+ }
+]

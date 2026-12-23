@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knight Shift</title>
+<meta name="claude:search" content="The website of Knight Shift, a medieval game that began as a pixel game in the browser and is being rebuilt as a 3D world. See pictures and short videos, drag a time machine from the first version to today, compare the pixel and 3D versions of the same places, look round the world of Aetherwyn, its capital, heroes and monsters, and choose what gets built next. Dark blue and lantern gold, like the game's crest. A game showcase, dev log and gallery.">
+<link rel="artifact-thumbnail" href="assets/thumb.jpg">
+<link rel="icon" href="assets/crest-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800;900&family=Alegreya+Sans:wght@400;500;700&family=Alegreya+Sans+SC:wght@700&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="sections/opening/section.css">
+<link rel="stylesheet" href="sections/time/section.css">
+<link rel="stylesheet" href="sections/decide/section.css">
+<link rel="stylesheet" href="sections/map/section.css">
+<link rel="stylesheet" href="sections/city/section.css">
+<link rel="stylesheet" href="sections/heroes/section.css">
+<link rel="stylesheet" href="sections/monsters/section.css">
+<link rel="stylesheet" href="sections/gallery/section.css">
+<link rel="stylesheet" href="sections/videos/section.css">
+
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Sections">
+  <a class="nav-crest" href="#opening" aria-label="Knight Shift, to the top"><img src="assets/crest.webp" alt="" width="36" height="36"></a>
+  <div class="nav-links">
+    <a href="#time">Time machine</a>
+    <a href="#decide">You decide</a>
+    <a href="#map">The world</a>
+    <a href="#city">Crownhaven</a>
+    <a href="#heroes">Heroes</a>
+    <a href="#monsters">Monsters</a>
+    <a href="#gallery">Pictures</a>
+    <a href="#videos">Videos</a>
+  </div>
+  <div class="nav-progress" aria-hidden="true"></div>
+</nav>
+
+<main>
+<section id="opening">
+<div class="journey">
+  <div class="stage">
+    <picture class="pic">
+      <source media="(max-aspect-ratio: 3/4)" srcset="sections/opening/assets/tall.jpg" width="900" height="1900">
+      <img src="sections/opening/assets/wide.jpg" width="1920" height="1080" fetchpriority="high" decoding="async"
+           alt="A knight walks a wooden bridge across a lake, between two walls of rock with a waterfall on each side. A stone arch joins the walls high above, and a town lies in the evening haze beyond.">
+    </picture>
+    <canvas class="gl" aria-hidden="true"></canvas>
+    <div class="dusk" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="bloom" aria-hidden="true"></div>
+    <div class="words">
+      <h1 class="logo"><img src="sections/opening/assets/logo.webp" width="760" height="626" alt="Knight Shift"><span class="flame" aria-hidden="true"></span></h1>
+      <div class="say">
+        <p class="line">It began as a knight 13&nbsp;pixels wide. Now it is becoming a world.</p>
+        <p class="buttons">
+          <a class="btn btn-gold" href="#map">Explore the world</a>
+          <a class="btn btn-stone" href="https://knightshiftdev-lab.github.io/game/">Play the browser game</a>
+        </p>
+        <p class="note">The great gorge. 3D preview, made outside Unity.</p>
+      </div>
+    </div>
+    <a class="down" href="#opening-story"><span>Walk the bridge</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</div>
+<div class="tail" id="opening-story">
+  <div class="story">
+    <p class="label">The game</p>
+    <h2>A knight, a village and five lamps</h2>
+    <p>Hearthglen is a small village with five lamps. Every evening somebody has to light them, because the woods are not empty at night. That somebody is you.</p>
+    <p>By day you chop wood, fish, mine ore and build your house. Then you ride out: nine outposts, 54 hidden places, a dungeon under the village well, and four Wardens who do not move aside. One of them is a dragon.</p>
+    <ul class="facts">
+      <li><strong>Playable now</strong> The browser game, free, on phone and computer.</li>
+      <li><strong>Being built</strong> The same world in 3D, in Unity. Nobody can play it yet.</li>
+      <li><strong>Made by</strong> One human who decides, and Claude, an AI, that writes the code.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section id="time" aria-labelledby="time-h">
+  <div class="tm-stage" id="tm-stage">
+    <img class="tm-pic" id="tm-a" alt="This website: screenshot of its opening" src="sections/time/assets/site.webp" style="object-position: 74% 50%" width="1600" height="900" loading="lazy" decoding="async">
+    <img class="tm-pic" id="tm-b" alt="" width="1600" height="900" decoding="async">
+    <header class="tm-head">
+      <p class="label">The time machine</p>
+      <h2 id="time-h">From one file to a world</h2>
+    </header>
+    <div class="tm-cap" id="tm-cap">
+      <p class="tm-date" id="tm-date" aria-hidden="true">today</p>
+      <p class="label" id="tm-kind">3D preview, made outside Unity</p>
+      <h3 id="tm-title">This website</h3>
+      <p class="tm-text" id="tm-text">First version up 22 Dec at 20:23. Ten agents build the page you are reading, in one night.</p>
+    </div>
+  </div>
+  <div class="tm-rail">
+    <div class="tm-track" id="tm-track">
+      <div class="tm-days" id="tm-days" aria-hidden="true"></div>
+      <div class="tm-chain" aria-hidden="true"></div>
+      <div class="tm-marks" id="tm-marks"></div>
+      <input type="range" id="tm-range" min="0" max="2300" value="0" step="1" aria-label="Time, from the first knight on 12 December to now">
+      <div class="tm-lantern" id="tm-lantern" aria-hidden="true">
+        <span class="tm-glow"></span>
+        <svg viewBox="0 0 48 84" width="48" height="84">
+          <path d="M24 0v8" stroke="#b98a2e" stroke-width="3"/>
+          <circle cx="24" cy="12" r="5" fill="none" stroke="#d9a440" stroke-width="3"/>
+          <path d="M13 28h22l-4-10H17z" fill="#d9a440" stroke="#3a2a12" stroke-width="1.6" stroke-linejoin="round"/>
+          <rect x="12" y="28" width="24" height="36" fill="#ffd778" stroke="#3a2a12" stroke-width="1.6"/>
+          <path class="tm-flame" d="M24 36c6 7 5 14 0 19-5-5-6-12 0-19z" fill="#fff6d8"/>
+          <path d="M18 28v36M30 28v36" stroke="#3a2a12" stroke-width="1.4"/>
+          <path d="M8 64h32v7H8z" fill="#d9a440" stroke="#3a2a12" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M16 71h16l-3 8H19z" fill="#b98a2e" stroke="#3a2a12" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="tm-keys">
+      <button class="btn btn-stone" id="tm-prev" type="button" aria-label="Previous moment"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="btn btn-gold tm-play" id="tm-play" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path id="tm-play-icon" d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span id="tm-play-text">Play the story</span></button>
+      <button class="btn btn-stone" id="tm-next" type="button" aria-label="Next moment"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="tm-hint">Drag the lantern back in time. Every number below is counted from the project's own files.</p>
+    </div>
+  </div>
+  <div class="tm-board" id="tm-board">
+    <div class="tm-switch" role="group" aria-label="How to show the numbers">
+      <button class="chip" type="button" id="tm-view-n" aria-pressed="true">Numbers</button>
+      <button class="chip" type="button" id="tm-view-c" aria-pressed="false">Curves</button>
+    </div>
+    <div class="tm-counters" id="tm-counters"></div>
+    <div class="tm-curves" id="tm-curves" hidden></div>
+    <p class="tm-say" id="tm-say" aria-live="polite">Tap a number to hear what it counts and where the count comes from.</p>
+    <details class="tm-sources">
+      <summary>How we counted, and where two sources disagreed</summary>
+      <p>A script reads the project's files and git logs and writes every number with its time. The chain is stretched where much happened: each mark gets the same room, so the quiet days in between are short. Nothing here is a guess.</p>
+      <ul id="tm-checks"></ul>
+    </details>
+  </div>
+</section>
+
+<section id="decide" aria-labelledby="decide-h">
+  <div class="stage">
+    <div class="hall" aria-hidden="true">
+      <picture><source media="(max-width: 700px)" srcset="sections/decide/assets/hall-phone.webp"><img src="sections/decide/assets/hall.webp" alt="" loading="lazy" decoding="async"></picture>
+      <i class="fire"></i><i class="fire"></i><i class="fire"></i><i class="fire"></i><i class="fire"></i>
+    </div>
+    <header class="top">
+      <h2 id="decide-h">You decide</h2>
+      <p class="mood" role="status" hidden></p>
+    </header>
+    <div class="play">
+      <div class="ask"><h3 tabindex="-1"></h3><p></p></div>
+      <div class="tray">
+        <button class="btn btn-stone move" type="button" data-d="-1" aria-label="Cards to the left"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <ul class="cards"></ul>
+        <button class="btn btn-stone move" type="button" data-d="1" aria-label="Cards to the right"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="say"><span role="status"></span> <button type="button" class="again" hidden>Try again</button></p>
+      <div class="bar">
+        <button class="btn btn-stone back" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="sr">Question before</span></button>
+        <button class="btn btn-stone pen" type="button" aria-expanded="false" aria-controls="decide-note">Add a note</button>
+        <button class="btn btn-gold next" type="button">Next question</button>
+      </div>
+      <p class="note" hidden><label for="decide-note" class="sr">A note to this question</label><textarea id="decide-note" rows="2" maxlength="300" placeholder="Why this one? Anything to watch out for?"></textarea></p>
+    </div>
+    <div class="scroll" hidden>
+      <div class="paper"><div class="sheet">
+        <h3 tabindex="-1">The scroll of the round table</h3>
+        <p class="sum"></p>
+        <ol class="rows"></ol>
+      </div></div>
+    </div>
+    <ol class="rim" aria-label="Questions"></ol>
+  </div>
+  <div class="letter">
+    <div class="leaf">
+      <h3>Your own idea</h3>
+      <form>
+        <label class="sr" for="decide-idea">Your own idea</label>
+        <input id="decide-idea" type="text" maxlength="300" placeholder="A tavern where the heroes meet" autocomplete="off">
+        <button class="btn btn-gold" type="submit">Add it</button>
+      </form>
+      <p class="heard" role="status"></p>
+      <ul class="ideas"></ul>
+    </div>
+  </div>
+  <a class="pill" href="#decide" hidden><i aria-hidden="true"></i><span></span></a>
+</section>
+
+<section id="map">
+<div class="band">
+  <div class="wrap">
+    <header class="head">
+      <p class="label">The world</p>
+      <h2>Aetherwyn</h2>
+      <p class="lead">Two ways to see it: fly over the land in 3D, or unroll the painted map. Hearthglen lies in the middle; round it new land rises on every side: ice in the north, a volcano in the south west, a desert, a marsh and a capital on a rock. Tap a name to go there.</p>
+    </header>
+  </div>
+  <div id="world-map" class="world-map">
+    <img class="world-still" src="sections/map/assets/world-still.jpg" loading="lazy" width="1600" height="900" alt="Aetherwyn at dusk, seen from the west: Hearthglen in the green heartland, the snow of the Frostlands on the left, Crownhaven and the sea beyond.">
+  </div>
+</div>
+<div class="band band-2" id="map-regions">
+  <div class="wrap">
+    <header class="head head-row">
+      <div>
+        <p class="label">Sixteen regions</p>
+        <h2>Each with one great landmark</h2>
+        <p class="lead">You should be able to see the next region's landmark from the one you stand in. Ten are drawn so far.</p>
+      </div>
+      <div class="scroll-buttons">
+        <button class="btn btn-stone" type="button" id="reg-prev" aria-label="Regions to the left"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn btn-stone" type="button" id="reg-next" aria-label="Regions to the right"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+  </div>
+  <div class="scroller" id="reg-scroller" tabindex="0" aria-label="Regions of Aetherwyn"></div>
+</div>
+</section>
+
+<section id="city" aria-labelledby="city-h">
+  <div class="cv-far">
+    <div class="cv-stage">
+      <canvas class="cv-sky" role="img" aria-label="Crownhaven far away over the trees: a white city in seven rings on a rock. As the day turns to night its windows light up and the Crown Lantern on top throws a beam into the sky."></canvas>
+      <div class="cv-shade" aria-hidden="true"></div>
+      <header class="cv-title">
+        <p class="label">The capital · 3D preview, made outside Unity</p>
+        <h2 id="city-h">Crownhaven</h2>
+        <p class="cv-sub">The lantern city</p>
+      </header>
+      <ol class="cv-beats">
+        <li data-from="0" data-to=".2">Seven white walls on a rock above the Crown Waters. Scroll, and the sun goes down.</li>
+        <li data-from=".2" data-to=".46">The sun goes. The white walls turn rose, then blue.</li>
+        <li data-from=".46" data-to=".8">Window after window answers. The light climbs the seven rings, road by road.</li>
+        <li data-from=".8" data-to="1.01">Last, on top of the High Keep, the Crown Lantern burns again and sends its beam straight up.</li>
+      </ol>
+      <div class="cv-dial">
+        <label class="label" for="city-time">Time of day <output id="city-time-out" for="city-time">Day</output></label>
+        <input type="range" id="city-time" min="0" max="1000" value="0" step="1" aria-valuetext="Day">
+        <div class="cv-marks">
+          <button type="button" data-t="0">Day</button>
+          <button type="button" data-t=".46">Dusk</button>
+          <button type="button" data-t="1">Night</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cv-walk">
+    <p class="cv-in"><span class="label">Closer</span>Walk in. Four views from the city's own models.</p>
+    <figure class="cv-view" data-view="gate">
+      <div class="cv-layers"><img class="cv-l cv-l0" src="sections/city/assets/gate-0.jpg" width="1620" height="1080" loading="lazy" alt="The great gate of Crownhaven at night, seen from the bridge: two round towers, a pointed arch and lanterns on the white wall"><img class="cv-l cv-l1" src="sections/city/assets/gate-1.webp" width="1620" height="1080" loading="lazy" alt=""></div>
+      <figcaption><span class="cv-n">I</span><h3>The great gate</h3><p>The bridge runs in from the south, between knights of the Watch in white stone, each with a gold lantern raised.</p></figcaption>
+    </figure>
+    <figure class="cv-view" data-view="lane">
+      <div class="cv-layers"><img class="cv-l cv-l0" src="sections/city/assets/lane-0.jpg" width="1620" height="1080" loading="lazy" alt="A lane on the lowest ring at eye height: tall houses with lit windows and street lamps with two lanterns each"><img class="cv-l cv-l1" src="sections/city/assets/lane-1.webp" width="1620" height="1080" loading="lazy" alt=""></div>
+      <figcaption><span class="cv-n">II</span><h3>The Lamp Market</h3><p>Lowest ring, left of the great gate: stalls, lime trees, and a lamp with two lanterns every twenty metres.</p></figcaption>
+    </figure>
+    <figure class="cv-view" data-view="drink">
+      <div class="cv-layers"><img class="cv-l cv-l0" src="sections/city/assets/drink-0.jpg" width="1620" height="1080" loading="lazy" alt="The aqueduct of Crownhaven from below: white arches three rows high running towards the lit city"><img class="cv-l cv-l1" src="sections/city/assets/drink-1.webp" width="1620" height="1080" loading="lazy" alt=""></div>
+      <figcaption><span class="cv-n">III</span><h3>The Long Drink</h3><p>Arches 29 metres high, three on top of each other, carry the river over the water to the gardens of the sixth ring.</p></figcaption>
+    </figure>
+    <figure class="cv-view" data-view="tower">
+      <div class="cv-layers"><img class="cv-l cv-l0" src="sections/city/assets/tower-0.jpg" width="1620" height="1080" loading="lazy" alt="The High Keep from below at night: the great tower with the Crown Lantern glowing on top and its beam going up"><img class="cv-l cv-l1" src="sections/city/assets/tower-1.webp" width="1620" height="1080" loading="lazy" alt=""></div>
+      <figcaption><span class="cv-n">IV</span><h3>The Crown Lantern</h3><p>The first lamp of the Watch, as big as a house, on the High Keep 200 metres above the plain.</p></figcaption>
+    </figure>
+    <p class="cv-real"><span class="seal" aria-hidden="true"></span><span><strong>What is real today:</strong> Crownhaven is built as 3D models, <span id="city-count">1,627 pieces of 32 models</span>. You cannot walk in it yet.</span></p>
+  </div>
+</section>
+
+<section id="heroes" aria-labelledby="heroes-h">
+  <div class="hs-back" aria-hidden="true">
+    <img class="hs-bd on" src="sections/heroes/assets/bd-ranger.webp" loading="lazy" width="1280" height="800" alt="">
+    <img class="hs-bd" width="1280" height="800" alt="">
+  </div>
+  <div class="hs-in">
+    <header class="hs-head">
+      <p class="label">Six heroes · 3D preview, made outside Unity</p>
+      <h2 id="heroes-h">Choose your hero</h2>
+    </header>
+    <div class="hs-stage">
+      <div class="hs-cone" aria-hidden="true"></div>
+      <p class="hs-big" aria-hidden="true"><span>Road</span><span>Ranger</span></p>
+      <img class="hs-cut" src="sections/heroes/assets/cut-ranger.webp" loading="lazy" width="520" height="1000" alt="The Road Ranger, the 3D model as a picture.">
+      <canvas class="hs-canvas" tabindex="0" role="img" aria-label="The Road Ranger in 3D. Left and right arrow keys turn the figure, Enter strikes."></canvas>
+      <button class="btn btn-stone hs-prev" type="button" aria-label="Previous hero"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="btn btn-stone hs-next" type="button" aria-label="Next hero"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="hs-hint">Drag to turn · tap to strike</p>
+    </div>
+    <div class="hs-roster" role="group" aria-label="The six heroes"></div>
+    <div class="hs-buttons">
+      <button class="btn btn-stone hs-power" type="button"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small>Use the power</small><b></b></span></button>
+      <a class="btn btn-gold hs-pick" href="#decide">I want to play this one first</a>
+    </div>
+    <div class="hs-panel" aria-live="polite">
+      <p class="label hs-count">1 of 6</p>
+      <h3 class="hs-name">The Road Ranger</h3>
+      <p class="hs-who"></p>
+      <ul class="hs-marks">
+        <li><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19L17 7M13 5h6v6M5 15l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Weapon</b><span class="hs-weapon"></span></span></li>
+        <li class="hs-plus"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Strong, planned</b><span class="hs-strong"></span></span></li>
+        <li class="hs-minus"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z M13 6l-3 5h4l-3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Weak, planned</b><span class="hs-weak"></span></span></li>
+      </ul>
+      <p class="hs-note">The models and their moves are real. How each one plays is a plan, not built yet. Behind them: places in the game's world, blurred, with the light painted on.</p>
+    </div>
+  </div>
+  <canvas class="hs-fx" aria-hidden="true"></canvas>
+</section>
+
+<section id="monsters">
+  <div class="mon-glow" aria-hidden="true"></div>
+  <div class="mon-embers" aria-hidden="true"></div>
+  <svg class="mon-lamp" viewBox="0 0 80 200" width="80" height="200" aria-hidden="true"><path d="M40 0v92" fill="none" stroke="#8a7446" stroke-width="3" stroke-dasharray="7 4"/><circle cx="40" cy="98" r="7" fill="none" stroke="#8a7446" stroke-width="3"/><path d="M20 120l20-16 20 16z" fill="#3a2c18" stroke="#8a7446" stroke-width="2"/><path d="M24 120h32v54H24z" fill="#ffd77a"/><path class="mon-flame" d="M40 130c7 9 9 15 9 21a9 9 0 0 1-18 0c0-6 2-12 9-21z" fill="#fff6d6"/><path d="M24 120v54M56 120v54M40 120v12M40 164v10" fill="none" stroke="#3a2c18" stroke-width="3"/><path d="M17 174h46l-6 12H23z" fill="#3a2c18" stroke="#8a7446" stroke-width="2"/></svg>
+  <header class="mon-head">
+    <p class="label">Nineteen monsters, four of them Wardens</p>
+    <h2>The Night Shift's book of monsters</h2>
+    <p class="lead">Turn the pages. Each one stands on its own bit of home in 3D: drag to turn it, tap it and it strikes.</p>
+  </header>
+
+  <div class="mon-railbox">
+    <nav class="mon-rail" id="mon-rail" aria-label="All monsters"></nav>
+    <span class="mon-tip" id="mon-tip" aria-hidden="true"></span>
+  </div>
+  <div class="mon-book" id="mon-book" tabindex="0" role="group" aria-roledescription="book" aria-label="Book of monsters. Left and right arrow keys turn the page.">
+    <div class="mon-page mon-plate">
+      <div class="mon-frame" id="mon-frame">
+        <div class="mon-home" aria-hidden="true"></div>
+        <div class="mon-land" aria-hidden="true"></div>
+        <div class="mon-pic" id="mon-pic" role="img" aria-label=""></div>
+        <canvas id="mon-canvas" aria-hidden="true"></canvas>
+        <span class="mon-no" id="mon-no"></span>
+      </div>
+      <div class="mon-plate-foot">
+        <button class="btn btn-stone mon-turn" id="mon-prev" type="button" aria-label="Previous monster"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="mon-acts">
+          <button class="btn btn-gold" id="mon-strike" type="button">Make it strike</button>
+          <button class="btn btn-stone" id="mon-hit" type="button">Hit it</button>
+        </span>
+        <button class="btn btn-stone mon-turn" id="mon-next" type="button" aria-label="Next monster"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <article class="mon-page mon-text" id="mon-text" aria-live="polite">
+      <p class="mon-kind" id="mon-kind"></p>
+      <h3 id="mon-name"></h3>
+      <p class="mon-where" id="mon-where"></p>
+      <p class="mon-does" id="mon-does"></p>
+      <p class="mon-beat"><b id="mon-beat-h"></b> <span id="mon-beat"></span></p>
+      <dl class="mon-stats" id="mon-stats"></dl>
+      <div class="mon-size" id="mon-size">
+        <svg class="mon-knight" viewBox="0 0 100 210" aria-hidden="true"><path d="M50 0c4 6 5 11 4 16 9 2 15 9 15 19v9c0 4-2 8-5 11l14 6c5 2 8 7 8 12v41l6 3v8l-9 3v-6l-5 2v-28l-6 6v30l5 60c1 6 6 9 12 10v8H62l-8-70h-8l-8 70H11v-8c6-1 11-4 12-10l5-60v-22c-10 6-17 3-20-6L4 74c0-7 5-13 12-14l20-5c-3-3-5-7-5-11v-9c0-10 6-17 15-19-1-5 0-10 4-16zM8 78l5 28c2 6 8 6 13 0l2-30c-7-3-14-2-20 2z"/><path d="M90 20l3 8v88h-6V28z"/></svg>
+        <span class="mon-shape" id="mon-shape"></span>
+      </div>
+      <p class="mon-tall" id="mon-tall"></p>
+    </article>
+    <div class="mon-leaf" aria-hidden="true"></div>
+    <span class="mon-ribbon" aria-hidden="true"></span>
+  </div>
+
+  <a class="mon-on" href="#gallery">Mark the page. The hall of pictures is next</a>
+  <p class="mon-note">Numbers and words come from the browser game. The models are the 3D game's own, and the painted places behind them are pictures of the game's regions; you cannot fight them in 3D yet.</p>
+</section>
+
+<section id="gallery">
+<div class="twice" id="twice">
+  <canvas class="twice-c" id="twice-c" role="img" aria-label="The village square: the browser game on the left, the 3D preview on the right"></canvas>
+  <input class="twice-range" id="twice-range" type="range" min="0" max="100" value="50" aria-label="Move the line of light between the browser game and the 3D version">
+  <div class="twice-line" id="twice-line" aria-hidden="true">
+    <svg class="twice-lantern" viewBox="0 0 64 96" width="64" height="96"><g fill="none" stroke="#5b3a10" stroke-width="2" stroke-linejoin="round">
+      <circle cx="32" cy="9" r="6" stroke="#f3b33d" stroke-width="4"/><path fill="#f3b33d" d="M20 26q12-14 24 0z"/><path fill="#c9861f" d="M14 26h36l-4 8H18z"/><path fill="#ffe9ae" d="M18 34h28l3 38H15z"/>
+      <g class="twice-flame" stroke="none"><path fill="#f08a24" d="M32 38q12 15 0 29q-12-13 0-29"/><path fill="#fff7dc" d="M32 47q6 9 0 17q-6-7 0-17"/></g><path stroke-width="3" d="M26 34l-2 38M38 34l2 38"/><path fill="#c9861f" d="M12 72h40l3 9H9z"/><path fill="#f3b33d" d="M20 81h24l-5 8H25z"/></g></svg>
+    <span class="twice-arrows"></span>
+  </div>
+  <header class="twice-head">
+    <h2>The same place, twice</h2>
+    <p>Drag the lantern. Same map, same stones, redrawn in 3D.</p>
+  </header>
+  <p class="twice-side twice-a" id="twice-a"><strong>Browser game</strong><a href="https://knightshiftdev-lab.github.io/game/">Play it today</a></p>
+  <p class="twice-side twice-b" id="twice-b"><strong>3D preview</strong><span>made outside Unity</span></p>
+  <div class="twice-foot">
+    <p class="twice-name" aria-live="polite"><span class="label" id="twice-where">Hearthglen</span><strong id="twice-name">The village square</strong></p>
+    <div class="twice-places" id="twice-places" role="group" aria-label="Choose a place"></div>
+  </div>
+</div>
+<div class="hall" id="hall">
+  <div class="hall-cornice" aria-hidden="true"></div>
+  <header class="hall-head">
+    <h2>The hall of pictures</h2>
+    <p>Walk along the wall. The light follows you.</p>
+  </header>
+  <div class="hall-rod"><div class="hall-flags" id="hall-flags" role="group" aria-label="Which pictures to hang"></div></div>
+  <p class="sr" id="hall-count" role="status"></p>
+  <div class="hall-wall" id="hall-wall"><div class="hall-torch" id="hall-torch" aria-hidden="true"></div></div>
+  <div class="hall-floor" aria-hidden="true"></div>
+</div>
+</section>
+
+<section id="videos" aria-label="Videos, how it is made, the road ahead">
+
+<div class="theatre" id="videos-cinema">
+  <header class="th-head">
+    <h2>The travelling lantern theatre</h2>
+    <p>Short films about the game, none longer than a minute. Take a seat.</p>
+  </header>
+  <div class="th-box">
+    <img class="th-scene" src="sections/videos/assets/theatre.webp" alt="A painted wooden wagon with a stage stands on the village square at night, under strings of lamps." width="2400" height="1500" loading="lazy" decoding="async">
+    <i class="th-lamp l1" aria-hidden="true"></i><i class="th-lamp l2" aria-hidden="true"></i><i class="th-lamp l3" aria-hidden="true"></i>
+    <i class="th-moth" style="left:12.9%;top:55%;offset-path:path('M-40 0C-30-50 44-44 36 4S-6 52-18 20-60 40-40 0')" aria-hidden="true"></i><i class="th-moth" style="left:12.9%;top:55%;animation-duration:6.4s;offset-path:path('M24-30C60 0 10 46-20 22S-50-34-14-40 8-50 24-30')" aria-hidden="true"></i><i class="th-moth" style="left:87.2%;top:55%;animation-duration:7.6s;offset-path:path('M-40 0C-30-50 44-44 36 4S-6 52-18 20-60 40-40 0')" aria-hidden="true"></i>
+    <div class="th-leans" id="th-leans"></div>
+    <div class="th-screen" id="th-screen">
+      <img class="th-poster" id="th-poster" alt="" width="540" height="960">
+      <video id="th-video" playsinline preload="none" hidden></video>
+      <button class="th-play" id="th-play" type="button"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 3l31 11v25c0 19-12 31-31 38C21 70 9 58 9 39V14z" fill="#24449a" stroke="#f3b33d" stroke-width="3.5"/><path d="M33 25l24 15-24 15z" fill="#ffe09a"/></svg><span class="sr" id="th-play-text">Play</span></button>
+      <i class="th-cloth left" aria-hidden="true"></i><i class="th-cloth right" aria-hidden="true"></i>
+      <div class="th-bar" id="th-bar" hidden>
+        <input type="range" id="th-seek" min="0" max="1000" value="0" step="1" aria-label="Position in the film">
+        <div class="th-keys">
+          <button type="button" id="th-pause" aria-label="Pause"></button>
+          <span id="th-time">0:00</span>
+          <button type="button" id="th-mute" aria-label="Sound off"></button>
+          <button type="button" id="th-full" aria-label="Full screen"></button>
+          <button type="button" id="th-next" aria-label="Next film"></button>
+        </div>
+      </div>
+    </div>
+    <i class="th-crowd" aria-hidden="true"></i>
+  </div>
+  <article class="th-bill" aria-live="polite">
+    <p class="label" id="th-kind"></p>
+    <h3 id="th-title"></h3>
+    <p id="th-text"></p>
+    <a class="btn btn-gold" id="th-link" href="https://www.youtube.com/@knightshiftdev">Watch on YouTube</a>
+  </article>
+  <div class="th-line">
+    <ul class="th-strip" id="th-strip" aria-label="All films in the theatre"></ul>
+  </div>
+  <details class="th-more">
+    <summary>33 more films on the channel</summary>
+    <ul id="th-rest"></ul>
+  </details>
+</div>
+
+<div class="shop" id="videos-made">
+  <header class="sh-head">
+    <h2>One human decides. Claude builds.</h2>
+    <p>The code, the models, the paint and the films are made by Claude, an AI. In the busiest hour 22 agents worked side by side, each at its own bench. Tap a room.</p>
+    <p class="sh-note">The figures are villagers from the game. The agents are programs and wear no hats.</p>
+  </header>
+  <svg class="sh-hills" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><path fill="#8d6a86" d="M0 190L150 90l120 80L430 40l170 130 130-70 150 90 190-140 160 120 130-60 80 50v280H0z"/><path fill="#6c6a6a" d="M0 260q160-90 330-30t330-20q180-80 380 0t400-30v240H0z"/><path fill="#7f9436" d="M0 320q240-70 480-20t470-10q240-60 490 10v120H0z"/></svg>
+  <div class="sh-row">
+    <div class="sh-house">
+      <div class="sh-roof" aria-hidden="true"><i class="sh-smoke" style="left:22.2%;top:20%"></i><i class="sh-smoke" style="left:22.2%;top:20%;animation-delay:-2.4s"></i><i class="sh-smoke" style="left:22.2%;top:20%;animation-delay:-4.7s"></i><i class="sh-smoke" style="left:75.2%;top:26%;animation-delay:-1.3s"></i><i class="sh-smoke" style="left:75.2%;top:26%;animation-delay:-4.9s"></i></div>
+      <div class="sh-rooms" id="sh-rooms" role="group" aria-label="The rooms of the workshop"></div>
+    </div>
+    <aside class="sh-panel" id="sh-panel" aria-live="polite">
+      <div class="sh-paper">
+        <h3 id="sh-name"></h3>
+        <p class="sh-big"><b id="sh-num"></b> <span id="sh-unit"></span></p>
+        <p id="sh-text"></p>
+        <p class="sh-wrong" id="sh-wrong" hidden></p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="road" id="videos-road">
+  <header class="rd-head">
+    <h2>The road ahead</h2>
+    <p>Lit lanterns stand where something is built. No dates on the stones: it is ready when it is good.</p>
+  </header>
+  <div class="rd-land">
+    <img src="sections/videos/assets/road.webp" alt="A road seen from above. It leaves a sunny village, crosses a river, and runs on through a dark wood into moonlit snow." width="1440" height="3162" loading="lazy" decoding="async">
+    <div class="rd-knight" id="rd-knight" aria-hidden="true"><i></i></div>
+    <ol class="rd-stones" id="rd-stones"></ol>
+  </div>
+  <div class="rd-end">
+    <p>The road goes on. Walk along.</p>
+    <p class="rd-links"><a class="btn btn-gold" href="https://knightshiftdev-lab.github.io/game/">Play the browser game</a> <a class="btn btn-stone" href="https://www.youtube.com/@knightshiftdev">Follow @knightshiftdev</a></p>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <img src="assets/crest.webp" alt="" width="72" height="72" loading="lazy">
+    <div>
+      <p class="footer-name">Knight Shift</p>
+      <p class="muted">Made by one human and Claude, an AI. A private hobby project. The 3D pictures are previews made outside Unity, unless a picture says otherwise.</p>
+    </div>
+    <p class="footer-links">
+      <a class="btn btn-stone" href="#opening">Back to the top</a>
+    </p>
+  </div>
+</footer>
+
+<script defer src="core.js"></script>
+<script defer src="sections/opening/section.js"></script>
+<script defer src="sections/time/section.js"></script>
+<script defer src="sections/decide/section.js"></script>
+<script defer src="sections/map/section.js"></script>
+<script defer src="sections/city/section.js"></script>
+<script defer src="sections/heroes/section.js"></script>
+<script defer src="sections/monsters/section.js"></script>
+<script defer src="sections/gallery/section.js"></script>
+<script defer src="sections/videos/section.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* city: Crownhaven. The far view is one canvas that fills the screen and stays while one scrolls from day to night; then four closer views with depth. */
+#city { position: relative; background: #070c18; }
+
+/* ---- the far view ---- */
+#city .cv-far { height: 420vh; position: relative; }
+#city .cv-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0d1830 center 70% / cover no-repeat; }
+#city .cv-sky { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+#city .cv-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+#city .cv-shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(rgba(7,12,24,.62), rgba(7,12,24,0) 26%, rgba(7,12,24,0) 62%, rgba(7,12,24,.78)); }
+#city .cv-title { position: absolute; left: 0; right: 0; top: clamp(72px, 11vh, 120px); padding: 0 var(--gutter); text-align: center; text-shadow: 0 2px 18px rgba(4,8,18,.9), 0 1px 2px rgba(4,8,18,.9); }
+#city .cv-title h2 { font-size: clamp(54px, 11vw, 132px); letter-spacing: -.01em; line-height: .95; margin-top: 6px; color: #fff6e0; }
+#city .cv-sub { font: 800 clamp(22px, 3.2vw, 34px)/1.1 var(--font-display); color: var(--lantern-hot); margin-top: 6px; }
+#city .cv-beats { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; right: 0; bottom: clamp(150px, 22vh, 200px); display: grid; justify-items: center; }
+#city .cv-beats li { grid-area: 1 / 1; max-width: min(30em, 100% - 2 * var(--gutter)); text-align: center; font: 500 clamp(20px, 2.4vw, 28px)/1.3 var(--font-body); color: #fff; text-wrap: balance;
+  text-shadow: 0 1px 2px #050912, 0 0 16px #050912, 0 0 32px #050912; opacity: 0; transform: translateY(12px); transition: opacity .5s ease-out, transform .5s ease-out; }
+#city .cv-beats li.on { opacity: 1; transform: none; }
+
+/* the dial: day, dusk, night */
+#city .cv-dial { position: absolute; left: 50%; bottom: clamp(18px, 4vh, 40px); transform: translateX(-50%); width: min(520px, 100% - 2 * var(--gutter)); display: grid; gap: 4px; }
+#city .cv-dial label { display: flex; justify-content: space-between; text-shadow: 0 1px 6px #050912; }
+#city .cv-dial output { color: #fff; }
+#city .cv-dial input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: ew-resize; touch-action: pan-y; }
+#city .cv-dial input::-webkit-slider-runnable-track { height: 10px; background: linear-gradient(90deg, #9cc4ec, #f6d59a 30%, #e98a4a 46%, #4a4f9a 62%, #101a3c); box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 2px 10px rgba(0,0,0,.6); }
+#city .cv-dial input::-moz-range-track { height: 10px; background: linear-gradient(90deg, #9cc4ec, #f6d59a 30%, #e98a4a 46%, #4a4f9a 62%, #101a3c); box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 2px 10px rgba(0,0,0,.6); }
+#city .cv-dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 34px; margin-top: -12px; border: 0; background: var(--lantern-hot); clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%); box-shadow: inset 0 0 0 3px var(--lantern); }
+#city .cv-dial input::-moz-range-thumb { width: 26px; height: 34px; border: 0; border-radius: 0; background: var(--lantern-hot); clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%); box-shadow: inset 0 0 0 3px var(--lantern); }
+#city .cv-dial input:focus-visible { outline: 2px solid var(--lantern-hot); outline-offset: 2px; }
+#city .cv-marks { display: flex; justify-content: space-between; }
+#city .cv-marks button { min-width: 64px; min-height: 44px; padding: 0 8px; border: 0; background: none; cursor: pointer; font: 700 17px/1 var(--font-body); color: var(--text); text-shadow: 0 1px 6px #050912; }
+#city .cv-marks button:nth-child(1) { text-align: left; }
+#city .cv-marks button:nth-child(3) { text-align: right; }
+#city .cv-marks button:hover, #city .cv-marks button[aria-pressed="true"] { color: var(--lantern-hot); }
+
+/* ---- the walk: four views, each a window with layers that move apart ---- */
+#city .cv-walk { position: relative; margin-top: -1px; padding-bottom: clamp(48px, 8vw, 96px); background: linear-gradient(#070c18, #0b1322 30%); }
+#city .cv-in { text-align: center; padding: clamp(40px, 8vw, 88px) var(--gutter) clamp(24px, 4vw, 48px); font: 800 clamp(26px, 4vw, 44px)/1.15 var(--font-display); text-wrap: balance; }
+#city .cv-in .label { display: block; margin-bottom: 8px; }
+#city .cv-view { position: relative; margin: 0 0 clamp(10px, 2vw, 24px); height: min(86vh, 62vw); min-height: 440px; overflow: hidden; --p: .5; background: #0a1226; }
+#city .cv-layers { position: absolute; inset: -6% -4%; }
+#city .cv-l { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; will-change: transform; }
+#city .cv-l0 { transform: translate3d(0, calc((var(--p) - .5) * -4%), 0) scale(calc(1.02 + var(--p) * .04)); transform-origin: 50% 45%; }
+#city .cv-l1 { transform: translate3d(0, calc((var(--p) - .5) * -9%), 0) scale(calc(1.02 + var(--p) * .13)); transform-origin: 50% 45%; }
+#city .cv-view::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(7,12,24,.55), rgba(7,12,24,0) 22%, rgba(7,12,24,0) 52%, rgba(7,12,24,.9)); }
+#city .cv-view figcaption { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 var(--gutter) clamp(20px, 4vw, 44px); max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: baseline; text-shadow: 0 1px 2px #050912, 0 0 18px #050912; }
+#city .cv-n { grid-row: 1 / 3; font: 900 clamp(44px, 7vw, 84px)/.9 var(--font-display); color: var(--lantern); }
+#city .cv-view h3 { font-size: clamp(28px, 4.4vw, 52px); font-weight: 900; color: #fff6e0; }
+#city .cv-view p { grid-column: 2; font-size: clamp(18px, 1.9vw, 22px); max-width: 32em; color: #fff; }
+#city .cv-view:nth-of-type(even) figcaption { text-align: right; grid-template-columns: 1fr auto; }
+#city .cv-view:nth-of-type(even) .cv-n { grid-column: 2; }
+#city .cv-view:nth-of-type(even) h3, #city .cv-view:nth-of-type(even) p { grid-column: 1; justify-self: end; }
+#city .cv-real { display: flex; gap: 14px; align-items: center; max-width: 760px; margin: clamp(28px, 5vw, 56px) auto 0; padding: 0 var(--gutter); font-size: clamp(19px, 2vw, 22px); }
+#city .cv-real .seal { flex: none; width: 44px; height: 44px; }
+#city .cv-real strong { color: var(--lantern-hot); }
+
+@media (min-aspect-ratio: 1/1) {
+  #city .cv-title { text-align: left; top: clamp(76px, 12vh, 130px); padding-left: clamp(24px, 5vw, 80px); }
+  #city .cv-title h2 { font-size: clamp(48px, 6.4vw, 104px); }
+  #city .cv-shade { background: linear-gradient(100deg, rgba(7,12,24,.5), rgba(7,12,24,0) 38%), linear-gradient(rgba(7,12,24,.4), rgba(7,12,24,0) 22%, rgba(7,12,24,0) 60%, rgba(7,12,24,.8)); }
+}
+@media (max-aspect-ratio: 1/1) {
+  #city .cv-beats { bottom: auto; top: clamp(250px, 34vh, 330px); }
+  #city .cv-dial { bottom: 66px; }
+  #city .cv-shade { background: linear-gradient(rgba(7,12,24,.6), rgba(7,12,24,.1) 44%, rgba(7,12,24,0) 62%, rgba(7,12,24,.85) 92%); }
+}
+@media (max-width: 700px) {
+  #city .cv-far { height: 380vh; }
+  #city .cv-view { height: 78vh; height: 78svh; }
+  #city .cv-layers { inset: -4% -30%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #city .cv-far { height: auto; }
+  #city .cv-beats li { opacity: 0; transform: none; }
+  #city .cv-beats li.on { opacity: 1; }
+  #city .cv-l0, #city .cv-l1 { transform: none; }
+}

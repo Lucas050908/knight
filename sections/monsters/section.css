@@ -1,0 +1,143 @@
+/* Monsters: a big old book on a dark table, a lantern hanging beside it. Leather cover with brass corners, a pile of page edges, a ribbon. Each monster stands on its own bit of home in front of a painted, blurred picture of the place.
+   Common monsters on parchment; the guards and Wardens on black vellum with gold ink; Emberscale breaks out of his page and sets the section alight. */
+#monsters { position: relative; overflow: hidden; padding: clamp(56px, 8vw, 110px) 0 clamp(40px, 6vw, 80px); --glow: 243,179,61; --heat: 0;
+  background: radial-gradient(64% 44% at 86% 9%, rgba(243,179,61,.22), transparent 66%), linear-gradient(#0b1322, #120f14 18%, #17110d 60%, #0b1322); }
+#monsters .mon-glow { position: absolute; inset: 0; pointer-events: none; opacity: calc(.0 + var(--heat) * .55); background: radial-gradient(70% 60% at 35% 45%, rgba(var(--glow), .55), transparent 70%); mix-blend-mode: screen; }
+#monsters[data-kind="warden"] .mon-glow, #monsters[data-kind="guard"] .mon-glow { opacity: calc(.28 + var(--heat) * .6); animation: mon-flicker 3.4s ease-in-out infinite; }
+#monsters.fire .mon-glow { background: radial-gradient(90% 75% at 40% 55%, rgba(255,120,60,.6), rgba(224,60,20,.18) 55%, transparent 80%); opacity: calc(.5 + var(--heat) * .5); animation-duration: 1.7s; }
+@keyframes mon-flicker { 0%, 100% { filter: brightness(1); } 23% { filter: brightness(.78); } 41% { filter: brightness(1.12); } 67% { filter: brightness(.86); } 82% { filter: brightness(1.05); } }
+#monsters .mon-embers { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .8s;
+  background-image: radial-gradient(2px 2px at 12% 90%, #ffb347, transparent), radial-gradient(2px 2px at 27% 70%, #ff7a2a, transparent), radial-gradient(3px 3px at 44% 95%, #ffd08a, transparent), radial-gradient(2px 2px at 58% 80%, #ff7a2a, transparent), radial-gradient(2px 2px at 71% 92%, #ffb347, transparent), radial-gradient(3px 3px at 86% 75%, #ff7a2a, transparent), radial-gradient(2px 2px at 93% 97%, #ffd08a, transparent), radial-gradient(2px 2px at 36% 85%, #ffb347, transparent);
+  background-size: 100% 520px; }
+#monsters.fire .mon-embers { opacity: .9; animation: mon-rise 9s linear infinite; }
+@keyframes mon-rise { to { background-position: 0 -520px; } }
+
+/* the lantern on its chain */
+#monsters .mon-lamp { position: absolute; z-index: 1; top: 0; right: max(14px, calc(50% - 610px)); width: clamp(52px, 7vw, 84px); height: auto; pointer-events: none; transform-origin: 50% 0; animation: mon-swing 6.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 14px rgba(255,205,110,.85)) drop-shadow(0 0 60px rgba(243,179,61,.5)); }
+#monsters .mon-flame { animation: mon-flicker 2.3s ease-in-out infinite; }
+@keyframes mon-swing { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
+
+#monsters .mon-head { position: relative; max-width: 1120px; margin: 0 auto clamp(16px, 2.4vw, 28px); padding: 0 calc(var(--gutter) + 74px) 0 var(--gutter); display: grid; gap: 10px; }
+#monsters .mon-head h2 { font-size: clamp(32px, 5.4vw, 56px); max-width: 16em; }
+#monsters .mon-head .lead { max-width: 34em; }
+
+/* the book: cover, brass corners, page edges */
+#monsters .mon-book { position: relative; width: calc(100% - 12px); max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); color: var(--ink); --pad: clamp(7px, 1.1vw, 15px); --a: #d8c8a0; --b: #8a744a;
+  padding: var(--pad) calc(var(--pad) + 6px) calc(var(--pad) + 9px);
+  background: linear-gradient(135deg, #c79a45 0 15px, #6e4a1c 15px 16.5px, transparent 17px) 0 0 / 36px 36px no-repeat, linear-gradient(225deg, #c79a45 0 15px, #6e4a1c 15px 16.5px, transparent 17px) 100% 0 / 36px 36px no-repeat, linear-gradient(45deg, #c79a45 0 15px, #6e4a1c 15px 16.5px, transparent 17px) 0 100% / 36px 36px no-repeat, linear-gradient(315deg, #c79a45 0 15px, #6e4a1c 15px 16.5px, transparent 17px) 100% 100% / 36px 36px no-repeat, linear-gradient(#5a321b, #2e180c);
+  box-shadow: inset 0 0 0 2px #1d0f08, inset 0 0 0 3px rgba(243,179,61,.42), inset 0 0 26px rgba(0,0,0,.65);
+  filter: drop-shadow(0 30px 34px rgba(0,0,0,.72)); perspective: 2200px; }
+#monsters .mon-book:focus-visible { outline-offset: 6px; }
+#monsters .mon-book::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(80% 90% at 98% -8%, rgba(255,222,150,.24), transparent 58%), radial-gradient(70% 60% at 0 104%, rgba(0,0,0,.3), transparent 70%); }
+#monsters.fire .mon-book::after { mix-blend-mode: screen; background: radial-gradient(62% 70% at 42% 56%, rgba(255,128,48, calc(.14 + var(--heat) * .5)), transparent 72%); }
+#monsters .mon-page { position: relative; min-width: 0; padding: clamp(14px, 2.6vw, 34px);
+  background-color: var(--parchment);
+  background-image: radial-gradient(60% 40% at 18% 8%, rgba(255,255,255,.4), transparent 70%), radial-gradient(40% 30% at 85% 92%, rgba(140,96,40,.26), transparent 70%), radial-gradient(18% 12% at 70% 20%, rgba(150,110,50,.14), transparent 70%), radial-gradient(22% 16% at 12% 78%, rgba(150,110,50,.16), transparent 70%),
+    radial-gradient(9% 5% at 88% 34%, rgba(120,80,30,.16), transparent 72%), radial-gradient(5px 5px at 9% 22%, rgba(110,70,26,.34), transparent), radial-gradient(4px 4px at 93% 61%, rgba(110,70,26,.3), transparent), radial-gradient(6px 6px at 64% 96%, rgba(110,70,26,.26), transparent), radial-gradient(3px 3px at 31% 4%, rgba(110,70,26,.3), transparent),
+    linear-gradient(90deg, rgba(120,84,36,.3), transparent 5%, transparent 95%, rgba(120,84,36,.3)), linear-gradient(rgba(120,84,36,.26), transparent 4%, transparent 95%, rgba(120,84,36,.32));
+  transition: background-color .5s, color .5s; }
+#monsters .mon-page::after { content: ""; position: absolute; inset: clamp(6px, 1.2vw, 14px); border: 1px solid rgba(122,90,30,.55); outline: 1px solid rgba(122,90,30,.28); outline-offset: 3px; pointer-events: none; }
+#monsters .mon-plate { z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; box-shadow: -2px 0 0 var(--a), 2px 0 0 var(--a), -3px 0 0 var(--b), 3px 0 0 var(--b), -5px 0 0 var(--a), 5px 0 0 var(--a), -6px 0 0 var(--b), 6px 0 0 var(--b); }
+#monsters .mon-text { box-shadow: -2px 2px 0 var(--a), 2px 2px 0 var(--a), -3px 3px 0 var(--b), 3px 3px 0 var(--b), -5px 5px 0 var(--a), 5px 5px 0 var(--a), -6px 6px 0 var(--b), 6px 6px 0 var(--b), 0 8px 0 var(--a), 0 9px 0 var(--b); }
+
+/* the plate: the painted place, the bit of ground (drawn when there is no 3D), the monster */
+#monsters .mon-frame { position: relative; aspect-ratio: 1 / 1; max-height: 72vh; width: 100%; margin: 0 auto; touch-action: pan-y; --ext: .14; }
+#monsters.live .mon-frame { cursor: grab; }
+#monsters.live .mon-frame:active { cursor: grabbing; }
+#monsters .mon-home { position: absolute; inset: 1% 1% 6%; background: var(--homes) var(--home, 0 0) / 500% 200% no-repeat; mix-blend-mode: multiply; opacity: .96;
+  -webkit-mask-image: radial-gradient(49% 47% at 50% 50%, #000 42%, transparent 100%), radial-gradient(27% 27% at 27% 33%, #000 26%, transparent 100%), radial-gradient(25% 27% at 75% 66%, #000 26%, transparent 100%), radial-gradient(24% 22% at 71% 24%, #000 20%, transparent 100%), radial-gradient(25% 22% at 27% 74%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(49% 47% at 50% 50%, #000 42%, transparent 100%), radial-gradient(27% 27% at 27% 33%, #000 26%, transparent 100%), radial-gradient(25% 27% at 75% 66%, #000 26%, transparent 100%), radial-gradient(24% 22% at 71% 24%, #000 20%, transparent 100%), radial-gradient(25% 22% at 27% 74%, #000 20%, transparent 100%); }
+#monsters .mon-land { position: absolute; left: 10%; right: 10%; bottom: 1%; height: 17%; background: radial-gradient(closest-side, rgba(0,0,0,.4) 0 36%, transparent 72%), radial-gradient(closest-side, var(--land, #6f6b74) 0 88%, transparent 90%); }
+#monsters.live .mon-land { display: none; }
+#monsters .mon-pic { position: absolute; inset: 0 2% 7%; background-image: var(--atlas); background-size: 500% 400%; background-repeat: no-repeat; transition: opacity .25s; filter: drop-shadow(0 0 1px rgba(255,235,190,.9)) drop-shadow(0 10px 10px rgba(0,0,0,.4)); }
+#monsters .mon-pic.gone { opacity: 0; }
+#monsters canvas { position: absolute; left: calc(var(--ext) * -100%); top: calc(var(--ext) * -100%); width: calc(100% + var(--ext) * 200%); height: calc(100% + var(--ext) * 200%); max-width: none; pointer-events: none; display: none; }
+#monsters.live canvas { display: block; }
+#monsters .mon-no { position: absolute; top: 4px; left: 8px; font: 700 14px/1 var(--font-label); letter-spacing: .08em; color: #7a5a1e; text-transform: lowercase; }
+#monsters .mon-plate-foot { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#monsters .mon-acts { display: flex; gap: 8px; min-width: 0; }
+#monsters:not(.live) .mon-acts { visibility: hidden; }
+
+#monsters .mon-text { display: grid; gap: 12px; align-content: start; }
+#monsters .mon-kind { font: 700 15px/1.2 var(--font-label); letter-spacing: .1em; text-transform: lowercase; color: #7a5a1e; }
+#monsters .mon-text h3 { font-size: clamp(34px, 5.2vw, 62px); font-weight: 900; line-height: 1; }
+#monsters .mon-text h3::after { content: ""; display: block; width: 56px; height: 3px; background: #b07d1e; margin-top: 12px; }
+#monsters .mon-where { font: 700 19px/1.3 var(--font-body); }
+#monsters .mon-where::before { content: "Lives: "; font-weight: 400; }
+#monsters .mon-does, #monsters .mon-beat { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.42; max-width: 34em; }
+#monsters .mon-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 4px 0 0; border-top: 1px solid rgba(122,90,30,.45); border-bottom: 1px solid rgba(122,90,30,.45); }
+#monsters .mon-stats div { padding: 8px 4px 8px 0; min-width: 0; }
+#monsters .mon-stats .wide { grid-column: 1 / -1; border-top: 1px solid rgba(122,90,30,.25); display: flex; gap: 10px; align-items: baseline; }
+#monsters .mon-stats dt { font: 700 13px/1.2 var(--font-label); letter-spacing: .08em; text-transform: lowercase; color: #7a5a1e; }
+#monsters .mon-stats dd { margin: 0; font: 900 clamp(22px, 2.6vw, 32px)/1.1 var(--font-display); }
+#monsters .mon-stats .wide dd { font: 700 18px/1.3 var(--font-body); }
+#monsters .mon-size { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 14px; min-height: 130px; border-bottom: 2px solid currentColor; position: relative; padding-top: 6px; }
+#monsters .mon-knight { width: auto; flex: none; fill: #24449a; }
+#monsters .mon-shape { flex: none; background: currentColor; -webkit-mask: var(--atlas) no-repeat; mask: var(--atlas) no-repeat; -webkit-mask-size: 500% 400%; mask-size: 500% 400%; }
+#monsters .mon-tall { font-size: 16px; margin-top: -6px; }
+
+/* black vellum for those who must be relieved */
+#monsters[data-kind="warden"] .mon-page, #monsters[data-kind="guard"] .mon-page { background-color: #15100c; color: #f0dfb4;
+  background-image: radial-gradient(70% 50% at 30% 30%, rgba(var(--glow), .16), transparent 70%), radial-gradient(40% 30% at 85% 92%, rgba(0,0,0,.5), transparent 70%); }
+#monsters[data-kind="warden"] .mon-page::after, #monsters[data-kind="guard"] .mon-page::after { border-color: rgba(243,179,61,.7); outline-color: rgba(243,179,61,.35); }
+#monsters[data-kind="warden"] .mon-kind, #monsters[data-kind="guard"] .mon-kind, #monsters[data-kind="warden"] .mon-stats dt, #monsters[data-kind="guard"] .mon-stats dt, #monsters[data-kind="warden"] .mon-no, #monsters[data-kind="guard"] .mon-no { color: var(--lantern); }
+#monsters[data-kind="warden"] .mon-text h3 { color: var(--lantern-hot); text-shadow: 0 0 28px rgba(var(--glow), .55); font-size: clamp(38px, 6vw, 76px); }
+#monsters[data-kind="warden"] .mon-text h3::after, #monsters[data-kind="guard"] .mon-text h3::after { background: var(--lantern); }
+#monsters[data-kind="warden"] .mon-kind { font-size: 19px; }
+#monsters[data-kind="warden"] .mon-knight, #monsters[data-kind="guard"] .mon-knight { fill: #8fb3ff; }
+#monsters[data-kind="warden"] .mon-home, #monsters[data-kind="guard"] .mon-home { mix-blend-mode: normal; opacity: .82; }
+#monsters[data-kind="warden"] .mon-frame, #monsters[data-kind="guard"] .mon-frame { background: radial-gradient(55% 45% at 50% 60%, rgba(var(--glow), .3), transparent 72%); }
+#monsters.fire .mon-page { background-color: #1a0b07; }
+
+/* a page turns: a leaf swings over the spine (on a phone it lifts off to the left), the words follow */
+#monsters .mon-leaf { position: absolute; z-index: 6; top: var(--pad); bottom: calc(var(--pad) + 9px); left: calc(var(--pad) + 6px); right: calc(var(--pad) + 6px); --turn: -96deg; transform-origin: 0 50%; visibility: hidden; pointer-events: none;
+  background: linear-gradient(90deg, rgba(60,36,10,.5), transparent 16%, rgba(255,255,255,.2) 60%, rgba(60,36,10,.28)), var(--parchment); box-shadow: 0 0 30px rgba(0,0,0,.5); }
+#monsters .mon-book.turned .mon-leaf { animation: mon-leaf .62s cubic-bezier(.4,.1,.3,1) both; }
+#monsters .mon-book.turned.back .mon-leaf { animation-name: mon-leaf-back; }
+@keyframes mon-leaf { 0% { visibility: visible; transform: rotateY(0); opacity: 1; } 86% { opacity: 1; } 100% { visibility: hidden; transform: rotateY(var(--turn)); opacity: 0; } }
+@keyframes mon-leaf-back { 0% { visibility: visible; transform: rotateY(var(--turn)); opacity: 0; } 14% { opacity: 1; } 99% { opacity: 1; } 100% { visibility: hidden; transform: rotateY(0); opacity: 0; } }
+#monsters .mon-book.turned .mon-text > *, #monsters .mon-book.turned .mon-frame { animation: mon-in .42s ease-out .16s both; }
+#monsters .mon-book.turned .mon-text > :nth-child(2) { animation-delay: .2s; }
+#monsters .mon-book.turned .mon-text > :nth-child(n+3) { animation-delay: .25s; }
+#monsters[data-kind="warden"] .mon-book.turned .mon-text h3 { animation: mon-name .9s cubic-bezier(.2,.8,.2,1) .2s both; }
+#monsters[data-kind="warden"] .mon-book.turned .mon-text > :nth-child(n+3) { animation-delay: .6s; }
+@keyframes mon-in { from { opacity: 0; transform: translateX(14px); } }
+@keyframes mon-name { from { opacity: 0; letter-spacing: .3em; transform: scale(1.12); filter: blur(6px); } }
+
+/* the ribbon, and the tag on it that leads on */
+#monsters .mon-ribbon { position: absolute; z-index: 1; left: 74%; top: calc(100% - var(--pad) - 12px); width: 22px; height: 84px; background: linear-gradient(90deg, #7d1812, #b3302a 45%, #8a1c16); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); }
+#monsters .mon-on { position: relative; z-index: 2; display: block; width: fit-content; max-width: calc(100% - 2 * var(--gutter)); margin: 62px auto 0; padding: 10px 20px; font: 700 18px/1.3 var(--font-body); color: var(--ink); background: var(--parchment); text-decoration: none; text-align: center;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); transition: background-color .16s ease-out; }
+#monsters .mon-on::after { content: " \2193"; }
+#monsters .mon-on:hover { background: var(--lantern-hot); }
+#monsters .mon-on:focus-visible { outline: 2px solid var(--lantern-hot); outline-offset: 2px; clip-path: none; }
+
+/* the row of outlines */
+#monsters .mon-railbox { position: relative; max-width: 1360px; margin: 0 auto 4px; }
+#monsters .mon-rail { position: relative; scroll-behavior: auto; display: flex; gap: 2px; padding: 6px var(--gutter) 28px; overflow-x: auto; scrollbar-width: none; }
+#monsters .mon-rail::-webkit-scrollbar { display: none; }
+#monsters .mon-tab { flex: 1 0 58px; height: 80px; padding: 6px 4px; border: 0; background: none; cursor: pointer; color: #9a8760; border-bottom: 3px solid transparent; transition: color .16s ease-out, transform .16s ease-out; }
+#monsters .mon-tab span { display: block; height: 100%; aspect-ratio: 1; width: auto; margin: 0 auto; background: currentColor; -webkit-mask: var(--atlas) no-repeat; mask: var(--atlas) no-repeat; -webkit-mask-size: 500% 400%; mask-size: 500% 400%; }
+#monsters .mon-tab.warden { color: var(--ember); }
+#monsters .mon-tab:hover, #monsters .mon-tab:focus-visible { color: var(--parchment); transform: translateY(-3px); }
+#monsters .mon-tab[aria-current] { color: var(--lantern-hot); border-bottom-color: var(--lantern); }
+#monsters .mon-tip { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font: 700 16px/1.2 var(--font-label); letter-spacing: .08em; text-transform: lowercase; color: var(--lantern-hot); white-space: nowrap; opacity: 0; transition: opacity .16s ease-out; pointer-events: none; }
+#monsters .mon-tip.on { opacity: 1; }
+#monsters .mon-note { position: relative; max-width: 1120px; margin: 22px auto 0; padding: 0 var(--gutter); color: var(--muted); font-size: 16px; text-align: center; }
+
+@media (min-width: 900px) {
+  #monsters .mon-book { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: calc(100% - 2 * var(--gutter)); }
+  #monsters .mon-plate { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; box-shadow: inset -34px 0 40px -30px rgba(40,24,8,.6), -2px 2px 0 var(--a), -3px 3px 0 var(--b), -5px 5px 0 var(--a), -6px 6px 0 var(--b), -8px 8px 0 var(--a), -9px 9px 0 var(--b); }
+  #monsters .mon-text { box-shadow: inset 34px 0 40px -30px rgba(40,24,8,.6), 2px 2px 0 var(--a), 3px 3px 0 var(--b), 5px 5px 0 var(--a), 6px 6px 0 var(--b), 8px 8px 0 var(--a), 9px 9px 0 var(--b); padding-left: clamp(24px, 3.4vw, 54px); }
+  #monsters .mon-frame { aspect-ratio: auto; max-height: none; min-height: min(600px, 46vw); height: 100%; }
+  #monsters .mon-leaf { left: 50%; --turn: -180deg; }
+  #monsters .mon-ribbon { left: calc(50% - 11px); }
+}
+@media (max-width: 420px) {
+  #monsters #mon-strike, #monsters #mon-hit { padding-left: 10px; padding-right: 10px; font-size: 16px; white-space: nowrap; }
+  #monsters .mon-plate-foot, #monsters .mon-acts { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #monsters .mon-glow, #monsters.fire .mon-embers, #monsters .mon-lamp, #monsters .mon-flame { animation: none; }
+}
